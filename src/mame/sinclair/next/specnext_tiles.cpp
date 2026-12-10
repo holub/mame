@@ -102,7 +102,10 @@ TILE_GET_INFO_MEMBER(specnext_tiles_device::get_tile_info)
 		tileinfo.group = group;
 	}
 	else
+	{
 		tileinfo.set((BIT(attr, 1) << 1) | BIT(m_control, 6), code, BIT(attr, 4, 4), (TILE_FLIPY * BIT(attr, 2) | (TILE_FLIPX * BIT(attr, 3))));
+		tileinfo.group = 0;
+	}
 }
 
 void specnext_tiles_device::tilemap_update()
